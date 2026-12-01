@@ -816,6 +816,51 @@ $('mesCursos').addEventListener('change',e=>{if(e.target.id==='selGrupoMes'){MES
 
 /* Orden: fecha → grupo → resumen → buscador */
 (()=>{const bar=document.querySelector('#personalLista > .lista-barra'),niv=$('listaNiveles');if(bar&&niv)bar.after(niv);const st=document.createElement('style');st.textContent='.lista-pista{display:none}#personalLista #listaNiveles{border-bottom:0;margin-top:6px}';document.head.appendChild(st);})();
+
+
+/* Listas compactas: menos scroll */
+(()=>{const st=document.createElement('style');st.textContent=`
+#listaContenido .lista-grupo section,#listaContenido .lista-grupo{margin:2px 0}
+#listaContenido .lista-grupo{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:900px){#listaContenido .lista-grupo{grid-template-columns:1fr 1fr}}
+#listaContenido .lista-fila{margin:0;padding:5px 8px 5px 12px;border-radius:12px;gap:8px;border-width:1px;min-height:0}
+#listaContenido .lista-nombre strong{font-size:.95rem;line-height:1.2}
+#listaContenido .lista-nombre small{margin-top:2px}
+#listaContenido .lista-botones{gap:4px}
+#listaContenido .lista-botones button{width:46px;height:40px;font-size:1.25rem;border-radius:10px;border-width:2px}
+#listaContenido .lista-botones .pago{font-size:.75rem;padding:0 8px}
+#personalLista .lista-resumen{margin:4px 0}
+#personalLista .lista-resumen span{font-size:.85rem;padding:5px 10px}
+#personalLista .lista-dia{margin:6px 0 2px;font-size:1rem}
+#listaBuscar{min-height:38px;margin:4px 0}
+.sel-grupo select{min-height:44px;font-size:1.05rem}
+.todos-btn{min-height:44px}
+.lista-siguiente button{min-height:44px;font-size:.95rem}
+table.mes td button{width:34px;height:30px;font-size:1rem}
+table.mes .nom{padding:3px 8px;font-size:.78rem;min-width:180px}
+table.mes thead th{padding:4px 2px;min-width:34px}
+`;document.head.appendChild(st);})();
+
+
+/* Barra compacta: fecha y grupo en una sola fila */
+(()=>{
+ const st=document.createElement('style');st.textContent=`
+.lista-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 8px;padding:8px 10px;background:#f4f7fb;border:1px solid #e1e8f0;border-radius:14px}
+.lista-toolbar .lista-barra{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;margin:0}
+.lista-toolbar .lista-barra label{flex:0 0 auto!important;min-width:0!important;display:flex;align-items:center;gap:6px;margin:0;font-size:.8rem;font-weight:700;color:#556}
+.lista-toolbar .lista-barra input{width:auto!important;min-width:0;max-width:170px;min-height:40px;margin:0;padding:4px 8px}
+.lista-toolbar .lista-barra button{width:auto!important;min-height:40px;padding:6px 12px;margin:0}
+.lista-toolbar #listaNiveles,.lista-toolbar #mesCursos{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;margin:0!important;padding:0!important;border:0!important;position:static!important;background:transparent!important}
+.lista-toolbar .sel-grupo{flex:0 0 auto;font-size:.8rem;color:#556;gap:6px}
+.lista-toolbar .sel-grupo select{flex:0 0 auto;width:auto;min-width:150px;max-width:220px;min-height:40px;font-size:1rem;padding:4px 8px}
+.lista-toolbar .todos-btn{min-height:40px!important;padding:6px 12px;font-size:.9rem}
+`;document.head.appendChild(st);
+ const pack=(cls,bar,sel)=>{if(!bar||!sel)return;const tb=document.createElement('div');tb.className='lista-toolbar '+cls;bar.before(tb);tb.append(bar,sel);};
+ pack('dia',document.querySelector('#personalLista > .lista-barra'),$('listaNiveles'));
+ pack('mes',document.querySelector('#listaMesZona .lista-barra'),$('mesCursos'));
+})();
+const _ponerModoListaOriginal=ponerModoLista;
+ponerModoLista=function(m){_ponerModoListaOriginal(m);document.querySelector('.lista-toolbar.dia')?.classList.toggle('hidden',m!=='dia');};
 </script>
 
 </body></html>
